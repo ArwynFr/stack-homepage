@@ -3,7 +3,7 @@ WORKDIR /src/homepage
 COPY www .
 RUN find . -name "*.css" -exec purgecss --css {} --content *.html **/*.js --output {} \;
 
-FROM tdewolff/minify:v2.25.0@sha256:a12ae3e69ded44e2e1069e58d3dd0847871ff8245231cbb07fd444e8c7881aa0 AS minifier
+FROM tdewolff/minify:v2.25.1@sha256:4166b8a6462619b24b7a22f8ef1b6973f888e4793985b3fbf53c94f623417a89 AS minifier
 WORKDIR /src/homepage
 COPY --from=purger /src/homepage /src/homepage
 RUN for ext in "css" "js" "html"; do find . -name "*.$ext" -exec minify -o {} {} \;; done
