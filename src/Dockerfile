@@ -1,4 +1,4 @@
-FROM dcycle/purgecss:1@sha256:f18b106c12bc649973890a91382805120c5dd67489c39b86ab64b270b53bbab1 AS purger
+FROM dcycle/purgecss:1@sha256:c6cc3a57fec8eeac8ad74c26c0c332fbe71189fce18086214e3567b2dd4df9a9 AS purger
 WORKDIR /src/homepage
 COPY www .
 RUN find . -name "*.css" -exec purgecss --css {} --content *.html **/*.js --output {} \;
